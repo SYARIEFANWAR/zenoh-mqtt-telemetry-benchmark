@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+// One telemetry message, sent at 50 messages per second.
+message Telemetry {
+  uint32 seq = 1;            // sequence number (used for loss and duplicate detection)
+  uint64 ts_us = 2;          // send timestamp in microseconds (used for latency)
+  repeated sint32 ecg = 3;   // 5 samples per message (250 Hz)
+  repeated sint32 ppg = 4;   // 2 samples per message (100 Hz)
+  repeated float acc = 5;    // 1 sample, 3 axes (50 Hz)
+  float temp = 6;            // temperature, refreshed at 1 Hz
+}
